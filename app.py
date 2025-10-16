@@ -180,12 +180,7 @@ def quiz(subject):
         selected = combined
     else:
         target = min(SUBJECT_TARGETS.get(subj_key, len(all_questions)), len(all_questions))
-        # --- CORRECTION START ---
-        # The original logic was overly complex and failed to shuffle when the available questions
-        # were fewer than or equal to the target. Using random.sample directly is robust
-        # because 'target' is guaranteed to be <= len(all_questions).
-        selected = random.sample(all_questions, target) if target > 0 else []
-        # --- CORRECTION END ---
+        selected = random.sample(all_questions, target) if target and len(all_questions) > target else all_questions
 
     total_questions = len(selected)
     if total_questions == 0:
