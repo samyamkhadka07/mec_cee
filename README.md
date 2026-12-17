@@ -1,15 +1,14 @@
 # MEC CEE Quiz Application
 
-A Flask-based Medical Education Commission CEE practice application. The source includes subject-based question handling, user sessions, quiz scoring, result and leaderboard pages, and administrative question management including CSV import/export.
+A Flask-based Medical Education Commission CEE practice application. The source includes subject-based question handling, user sessions, quiz scoring, result and leaderboard routes, and administrative question management including CSV import/export.
 
 ## Technology
 - Python and Flask
-- Jinja templates and static assets
+- Jinja2 templates
 - JSON files for question, user, and score storage
 - Werkzeug password-hashing utilities
 
 ## Local setup
-Create a virtual environment and install dependencies:
 
 ```bash
 python -m venv .venv
@@ -21,9 +20,10 @@ pip install -r requirements.txt
 python app.py
 ```
 
-Open the local address printed by Flask (normally http://127.0.0.1:5000).
+The Flask development server uses port 5000 by default.
 
 ## Data files
+
 - questions.json — question bank.
 - users.json — user records.
 - scores.json — quiz scores.
@@ -34,4 +34,8 @@ Back up these files before importing or editing data. Admin CSV imports expect:
 subject,question,optA,optB,optC,optD,answer,difficulty,explanation
 ```
 
-The answer may be A–D or the exact option text. This is the Flask/JSON implementation, not the newer Supabase-backed MyQuiz application.
+## Known runtime blocker
+
+The Flask instance is configured with `template_folder="templates"`, but the repository currently has its HTML files at the root and no `templates/` directory. Routes that render templates will fail with `TemplateNotFound` until the template path or folder structure is corrected. No runtime screenshot is included because the UI could not be launched successfully.
+
+This is the Flask/JSON implementation, not the newer Supabase-backed MyQuiz application.
